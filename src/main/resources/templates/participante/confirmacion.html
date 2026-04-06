@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscripción confirmada</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="confirmacion-inscripcion">
+
+<!-- Si usas fragmentos Thymeleaf -->
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+    <section class="mensaje-confirmacion">
+        <h2>🎉 ¡Inscripción completada con éxito!</h2>
+
+        <p>Te has inscrito en la carrera: <strong th:text="${nombreCarrera}">Nombre de la carrera</strong></p>
+
+        <p><strong>Dorsal asignado:</strong> <span th:text="${inscripcion.dorsal}">23</span></p> <!-- AÑADIDO -->
+        <p><strong>Fecha de recogida del dorsal:</strong> <span th:text="${fecha}">23</span></p>
+        <p><strong>Hora de recogida del dorsal:</strong> <span th:text="${hora}">23</span></p>
+        <div class="botones">
+            <a class="btn-primary" th:href="@{'/participante/descargarPDF/' + ${idInscripcion}}" target="_blank">
+                Descargar comprobante (PDF)
+            </a>
+            <a class="btn-secondary" th:href="@{/participante/proximas}">
+                Ver mis futuras competiciones
+            </a>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

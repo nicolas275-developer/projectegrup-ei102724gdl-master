@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de competiciones</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<div class="container" style="text-align: center; margin-top: 2rem;">
+    <h2>🏁 Resultados de competiciones</h2>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-auto">
+            <a class="boton-grande"
+               th:href="@{/participante/resultados/en-vivo (volverA='/participante/resultados')}">
+                Ver resultados en vivo
+            </a>
+        </div>
+        <div class="col-auto">
+            <a class="boton-grande"
+               th:href="@{/participante/resultados/pasados (volverA='/participante/resultados')}">
+                Ver resultados pasados
+            </a>
+        </div>
+    </div>
+
+    <div>
+        <th:block th:if="${session.user != null and session.user.rol == 'atleta'}">
+            <a class="boton-grande" th:href="@{/participante/areaAtleta}">Volver al área del atleta</a>
+        </th:block>
+        <th:block th:if="${session.user != null and session.user.rol == 'promotor'}">
+            <a class="boton-grande" th:href="@{/promotor/areaPromotor}">Volver al área del promotor</a>
+        </th:block>
+        <th:block th:if="${session.user == null}">
+            <a class="boton-grande" th:href="@{/}">Volver</a>
+        </th:block>
+    </div>
+</div>
+
+</body>
+</html>

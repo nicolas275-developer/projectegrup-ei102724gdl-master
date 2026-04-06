@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Competiciones ' + ${tipo}">Competiciones</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+    <div th:if="${errorFecha}" class="alert alert-danger" th:text="${errorFecha}"></div>
+
+    <h2>🔍 Filtros</h2>
+    <form method="get" th:action="@{/promotor/competicion/{tipo}(tipo=${tipo})}" class="filtro-form">
+        <label>Nombre:
+            <input type="text" name="nombre" th:value="${filtros.nombre}">
+        </label>
+        <label>Fecha de celebración desde:
+            <input type="date" name="fechaDesde" th:value="${filtros.fechaDesde}">
+        </label>
+        <label>Hasta:
+            <input type="date" name="fechaHasta" th:value="${filtros.fechaHasta}">
+        </label>
+        <button type="submit">Aplicar filtros</button>
+    </form>
+
+    <h2 th:text="'Tus competiciones, ' + ${user}">Competiciones de usuario</h2>
+
+    <div th:if="${#lists.isEmpty(competiciones)}">
+        <p>No has creado ninguna competición aún.</p>
+    </div>
+
+    <div class="cards" th:if="${!#lists.isEmpty(competiciones)}">
+        <div th:each="c : ${competiciones}" class="card">
+
+            <a th:href="@{'/promotor/competicion/' + ${tipo} + '/' + ${c.idCompeticion} + '/verCarreras'}">
+                <div class="card-title" th:text="${c.nombre}">Nombre competición</div>
+            </a>
+            <p><strong>Inscripción hasta:</strong> <span th:text="${c.fechaFinInscripciones}"></span></p>
+            <p><strong>Fecha:</strong> <span th:text="${c.fechaCelebracion}"></span></p>
+
+            <div class="btn-group">
+                <a th:if="${tipo == 'proximas'}"
+                   th:href="@{'/promotor/competicion/' + ${c.idCompeticion} + '/modificar'}"
+                   class="btn">✏️ Modificar</a>
+
+                <a th:if="${tipo == 'proximas'}"
+                   th:href="@{'/promotor/competicion/' + ${c.idCompeticion} + '/eliminar'}"
+                   class="btn">🗑️ Eliminar</a>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <a class="btn" th:href="@{/promotor/areaPromotor}">Volver al área del promotor</a>
+</main>
+``
+
+
+
+</body>
+</html>

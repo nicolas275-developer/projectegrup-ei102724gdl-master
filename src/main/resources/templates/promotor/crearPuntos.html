@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Puntos de la carrera: ' + ${carrera.ruta}">Puntos de la carrera</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+    <h2 th:text="${modo == 'editar'} ? '✏️ Editar puntos de control' : '➕ Añadir puntos de control'"></h2>
+
+    <form th:action="@{'/promotor/carrera/' + ${carrera.idCarrera} + '/nuevosPuntos'}" method="post">
+        <div class="puntos-container">
+            <div class="punto-control" th:each="p, iStat : ${puntos}">
+                <label th:text="${p.nombre}"></label>
+                <div th:if="${errores != null}">
+                    <div th:each="err : ${errores}"
+                         th:if="${#strings.contains(err, p.nombre)}"
+                         th:text="${err}"
+                         class="error">
+                    </div>
+                </div>
+                <input type="text" name="nombres" th:value="${p.nombre}" placeholder="Nombre" required />
+                <input type="number" name="latitudes" th:value="${p.latitud}" step="0.000001" placeholder="Latitud" required />
+                <input type="number" name="longitudes" th:value="${p.longitud}" step="0.000001" placeholder="Longitud" required />
+                <button type="submit" name="eliminar" th:value="${iStat.index}">❌ Eliminar</button>
+
+
+
+
+
+                <br><br>
+            </div>
+        </div>
+
+        <button type="submit" name="accion" value="añadir" class="btn">➕ Añadir punto</button>
+        <br><br>
+        <button type="submit" name="accion" value="guardar" class="btn">💾 Guardar puntos</button>
+    </form>
+</main>
+
+</body>
+</html>

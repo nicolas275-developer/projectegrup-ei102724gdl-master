@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Competiciones finalizadas</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<h2>📊 Competiciones finalizadas con resultados</h2>
+
+<div th:if="${#lists.isEmpty(competiciones)}">
+    <p>No hay resultados disponibles por el momento.</p>
+</div>
+
+<table th:unless="${#lists.isEmpty(competiciones)}">
+    <thead>
+    <tr>
+        <th>Nombre competición</th>
+        <th>Fecha de celebración</th>
+        <th>Acción</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="comp : ${competiciones}">
+        <td th:text="${comp.nombre}"></td>
+        <td th:text="${comp.fechaCelebracion}"></td>
+        <td>
+            <a th:href="@{'/participante/resultadosCompeticion/' + ${comp.idCompeticion}}" class="btn">
+                Ver carreras
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div style="margin-top: 2rem;">
+    <th:block th:if="${session.user != null and session.user.rol == 'atleta'}">
+        <a class="boton-grande" th:href="@{/participante/resultadosGenerales}">Volver a resultados</a>
+    </th:block>
+    <th:block th:if="${session.user != null and session.user.rol == 'promotor'}">
+        <a class="boton-grande" th:href="@{/participante/resultadosGenerales}">Volver a resultados</a>
+    </th:block>
+    <th:block th:if="${session.user == null}">
+        <a class="boton-grande" th:href="@{/participante/resultadosGenerales}">Volver</a>
+    </th:block>
+</div>
+
+</body>
+</html>

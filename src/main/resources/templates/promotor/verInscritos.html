@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscritos de la carrera</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+<main class="competencias">
+    <h2 th:text="'🧍‍♂️ Inscritos de la carrera: ' + ${carrera.ruta}">Id de la carrera</h2>
+
+    <!-- Si no hay federados -->
+    <div th:if="${#lists.isEmpty(federados)}">
+        <p>Esta carrera no cuenta con ningún inscrito aún</p>
+    </div>
+
+    <!-- Si hay federados -->
+    <div th:unless="${#lists.isEmpty(federados)}">
+        <div class="cards">
+            <div class="card" th:each="f : ${federados}">
+                <p><strong>Número federado:</strong> <span th:text="${f.numFederado}">0000</span></p>
+                <p><strong>Nombre:</strong> <span th:text="${f.nombre}">Nombre</span></p>
+                <p><strong>Email:</strong> <span th:text="${f.email}">correo@ejemplo.com</span></p>
+                <p><strong>Teléfono:</strong> <span th:text="${f.telefono}">123456789</span></p>
+                <p><strong>Código postal:</strong> <span th:text="${f.codigoPostal}">00000</span></p>
+                <p><strong>Provincia:</strong> <span th:text="${f.provincia}">Provincia</span></p>
+                <p><strong>Nacionalidad:</strong> <span th:text="${f.nacionalidad}">País</span></p>
+            </div>
+        </div>
+    </div>
+    <div class="botonera">
+        <a class="btn" th:href="@{'/promotor/competicion/'+ ${tipo} +'/' + ${carrera.getIdCompeticion()} + '/verCarreras'}">Volver a las carreras</a>
+    </div>
+</main>
+
+</body>
+</html>

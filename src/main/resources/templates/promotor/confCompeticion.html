@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${accion == 'creada' ? 'Competición creada' : 'Competición modificada'}">Competición creada</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+  <section class="mensaje">
+    <h2>¡Competición [[${accion}]] con éxito!</h2>
+    <p>Has [[${accion}]] la competición <strong th:text="${competicion.getNombre()}">Nombre de la competicion</strong>.</p>
+  </section>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <!-- Si la acción fue 'modificada', vuelve a las competiciones del tipo correspondiente -->
+    <a class="btn" th:if="${accion == 'modificada'}" th:href="@{'/promotor/competicion/proximas'}">
+      ← Volver a las competiciones
+    </a>
+
+    <!-- Si la acción fue 'creada', vuelve al área del promotor -->
+    <a class="btn" th:if="${accion == 'creada'}" th:href="@{/promotor/areaPromotor}">Volver al área del Promotor</a>
+  </div>
+
+</main>
+
+</body>
+</html>

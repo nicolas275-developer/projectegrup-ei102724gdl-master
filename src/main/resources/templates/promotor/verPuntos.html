@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Puntos de control - ' + ${carrera.getRuta()}">Puntos de control</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+    <h2 th:text="'📍 Puntos de control de: ' + ${carrera.getRuta()}">Puntos de control</h2>
+
+    <div th:if="${#lists.isEmpty(puntos)}">
+        <p>Esta carrera no tiene puntos de control registrados.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(puntos)}" class="cards">
+        <div class="card" th:each="punto, iStat : ${puntos}">
+            <h3 th:text="${punto.nombre}">Nombre del punto</h3>
+            <p><strong>Latitud:</strong> <span th:text="${punto.latitud}">0.0</span></p>
+            <p><strong>Longitud:</strong> <span th:text="${punto.longitud}">0.0</span></p>
+        </div>
+    </div>
+
+    <div th:if="${tipo == 'proximas'}" style="text-align: center; margin-top: 2rem;">
+        <a class="btn" th:href="@{'/promotor/carrera/' + ${tipo} + '/' + ${carrera.idCarrera} + '/modificarPuntos'}">✏️ Modificar puntos</a>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a class="btn" th:href="@{'/promotor/competicion/' + ${tipo} + '/' + ${carrera.idCompeticion} + '/verCarreras'}">← Volver a las carreras</a>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a class="btn" th:href="@{'/promotor/areaPromotor'}">Volver al área del Promotor</a>
+    </div>
+</main>
+
+</body>
+</html>

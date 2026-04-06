@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área del Promotor - MoRMaS</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+  <section class="competencias">
+    <h2 th:text="${competicion.idCompeticion > 0} ? 'Modificar competición' : 'Crear nueva competición'">
+      Crear nueva competición
+    </h2>
+
+    <form th:action="@{/promotor/competicion}" th:object="${competicion}" method="post">
+
+
+      <input type="hidden" th:field="*{idCompeticion}" />
+      <input type="hidden" th:field="*{codigoPromotor}" />
+
+      <label>Nombre de la competición:</label><br>
+      <input type="text" th:field="*{nombre}" required />
+      <span th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" th:errorclass="error"></span>
+      <br><br>
+
+      <label>Punto de inicio:</label><br>
+      <input type="text" th:field="*{puntoInicio}" required /><br><br>
+
+      <label>Punto de fin:</label><br>
+      <input type="text" th:field="*{puntoFin}" required /><br><br>
+
+      <label>Inicio de inscripción:</label><br>
+      <input type="date" th:field="*{fechaInicioInscripciones}" required /><br><br>
+
+      <label>Fin de inscripción:</label><br>
+      <input type="date" th:field="*{fechaFinInscripciones}" required />
+      <br>
+      <span th:if="${#fields.hasErrors('fechaFinInscripciones')}" th:errors="*{fechaFinInscripciones}" th:errorclass="error"></span>
+      <br><br>
+
+      <label>Fecha de celebración:</label><br>
+      <input type="date" th:field="*{fechaCelebracion}" required />
+      <br>
+      <span th:if="${#fields.hasErrors('fechaCelebracion')}" th:errors="*{fechaCelebracion}" th:errorclass="error"></span>
+      <br><br>
+
+      <div>
+        <label>Fecha de recogida del dorsal:</label>
+        <input type="date" th:field="*{fechaRecogidaDorsal}" required/>
+        <div th:if="${#fields.hasErrors('fechaRecogidaDorsal')}" th:errors="*{fechaRecogidaDorsal}" th:errorclass="error"></div>
+      </div>
+      <br><br>
+
+      <div>
+        <label>Hora de recogida del dorsal:</label>
+        <input type="time" th:field="*{horaRecogidaDorsal}" required/>
+      </div>
+
+
+      <button type="submit" class="btn"
+              th:text="${competicion.idCompeticion > 0} ? 'Modificar competición' : 'Crear competición'">Crear Competición</button>
+    </form>
+  </section>
+
+  <div style="text-align: center; margin: 2rem 0;">
+    <a class="btn" th:href="@{/promotor/areaPromotor}">Volver al área del promotor</a>
+  </div>
+
+</main>
+
+</body>
+</html>

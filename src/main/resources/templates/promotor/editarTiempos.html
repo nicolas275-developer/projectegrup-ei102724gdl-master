@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar tiempos</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+    <h2 th:text="'✏️ Editar tiempos para la carrera: ' + ${carrera.ruta}">Editar tiempos</h2>
+
+    <form th:action="@{'/promotor/carrera/' + ${tipo} + '/' + ${carrera.idCarrera} + '/tiempos/' + ${idInscripcion} + '/editar'}" method="post">
+        <div class="cards">
+            <div class="card" th:each="p, iter : ${puntos}" style="padding: 1rem;">
+                <div>
+                    <h3 th:text="${p.nombre}">Nombre del Punto</h3>
+                    <p><strong>Latitud:</strong> <span th:text="${p.latitud}">0.0</span></p>
+                    <p><strong>Longitud:</strong> <span th:text="${p.longitud}">0.0</span></p>
+                </div>
+
+                <div style="flex-grow: 1; margin-left: 2rem;">
+                    <label>Tiempo (hh:mm:ss):</label><br>
+                    <input type="text" name="tiempos"
+                           th:value="${registros[iter.index].tiempo}"
+                           required style="width: 140px;" />
+                    <div class="error"
+                         th:if="${erroresTiempos != null and erroresTiempos[iter.index] != null}"
+                         th:text="${erroresTiempos[iter.index]}"></div>
+                </div>
+
+                <div style="flex-grow: 2; margin-left: 1rem;">
+                    <label>Comentario:</label><br>
+                    <input type="text" name="comentarios"
+                           th:value="${registros[iter.index].comentarios}"
+                           style="width: 200px;" />
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center; margin-top: 2rem;">
+            <h3>Tiempo de llegada a meta</h3>
+            <input type="text" name="tiempoMeta"
+                   th:value="${tiempoMeta}"
+                   required style="width: 140px;" placeholder="00:00:00" />
+            <div class="error" th:if="${errorMeta != null}" th:text="${errorMeta}"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit" class="btn">💾 Guardar cambios</button>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoRMaS - Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+<body>
+<div class="login-container">
+    <div class="welcome-text2">
+        Para realizar esta acción es necesario iniciar sesión
+    </div>
+
+    <div class="login-box">
+        <img src="/img/login.png" alt="Avatar">
+        <h2>Iniciar sesión</h2>
+
+        <form th:action="@{/login2}" th:object="${user}" method="post">
+            <input type="hidden" name="carreraId" th:value="${param.carreraId}" />
+
+            <div class="input-group">
+                <input class="form-control" type="text" th:field="*{username}" placeholder="Nombre de usuario" required />
+                <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+
+            <div class="input-group">
+                <input class="form-control" type="password" th:field="*{password}" placeholder="Contraseña" required />
+                <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <button type="submit" class="login-button">Iniciar sesión</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

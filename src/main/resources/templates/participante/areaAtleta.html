@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área del Atleta - MoRMaS</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+    <section class="hero">
+        <div id="miCarrusel" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li th:each="imagen, iterStat : ${imagenesCarrusel}"
+                    data-target="#miCarrusel"
+                    th:attr="data-slide-to=${iterStat.index}"
+                    th:class="${iterStat.index} == 0 ? 'active' : ''"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div th:each="imagen, iterStat : ${imagenesCarrusel}"
+                     th:class="${iterStat.index} == 0 ? 'carousel-item active' : 'carousel-item'">
+                    <img th:src="@{${imagen}}" class="d-block w-100" alt="Imagen del carrusel">
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#miCarrusel" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#miCarrusel" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+        <div class="hero-text-index">
+
+            <p> Bienvenido </p>
+            <p> a tu area personal</p>
+
+        </div>
+    </section>
+
+    <section class="descripcion" style="text-align: center; padding: 2rem 1rem; max-width: 800px; margin: 0 auto;">
+        <p>
+            Bienvenido a tu zona personal como atleta.
+            Aquí podrás inscribirte en carreras, consultar tus resultados y estar al día de tus próximas aventuras en la montaña.
+        </p>
+    </section>
+
+    <section class="competencias">
+        <div class="botones-acciones">
+            <div>
+                <a th:href="@{/participante/competiciones}" class="boton-grande">Ver competiciones</a>
+                <p class="descripcion-boton">Explora todas las carreras disponibles y regístrate en tus favoritas.</p>
+            </div>
+            <div>
+                <a th:href="@{/participante/resultados}" class="boton-grande">Mis resultados</a>
+                <p class="descripcion-boton">Consulta tus tiempos y clasificaciones en las carreras en las que has participado.</p>
+            </div>
+            <div>
+                <a th:href="@{/participante/resultadosGenerales}" class="boton-grande">Resultados generales</a>
+                <p class="descripcion-boton">Accede a los resultados completos de todas las competiciones.</p>
+            </div>
+            <div>
+                <a th:href="@{/participante/proximas}" class="boton-grande">Mis próximas carreras</a>
+                <p class="descripcion-boton">Revisa las carreras en las que estás inscrito y prepárate para la acción.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

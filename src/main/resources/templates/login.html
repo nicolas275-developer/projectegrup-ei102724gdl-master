@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="/css/style.css" th:href="@{/css/style.css}"/>
+
+
+</head>
+
+<body>
+<div th:replace="~{/header :: header}"></div>
+<div class="login-container">
+  <div class="welcome-text">
+    BIENVENIDO<br>DE NUEVO
+  </div>
+
+  <div class="login-box">
+    <img src="/img/login.png" alt="Avatar">
+    <h2>Iniciar sesión</h2>
+
+    <form th:action="@{/login}" th:object="${user}" method="post">
+      <div class="input-group">
+        <input class="form-control" type="text" th:field="*{username}" placeholder="Nombre de usuario" required />
+        <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+      </div>
+
+      <div class="input-group">
+        <input class="form-control" type="password" th:field="*{password}" placeholder="Contraseña" required />
+        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+      </div>
+
+      <button type="submit" class="login-button">Iniciar sesión</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

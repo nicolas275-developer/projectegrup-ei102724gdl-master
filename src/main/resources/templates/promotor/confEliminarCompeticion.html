@@ -1,0 +1,29 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Eliminar competicion ' + ${competicion.nombre}">Eliminar Competición</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+<main>
+    <section class="mensaje">
+        <h2>¿Estás seguro que deseas eliminar la competición?</h2>
+        <p><strong>Nombre:</strong> [[${competicion.nombre}]]</p>
+
+        <div th:if="${error}">
+            <p class="error" th:text="${error}">Error</p>
+        </div>
+
+        <form th:action="@{'/promotor/competicion/' + ${competicion.idCompeticion} + '/eliminar'}" method="post">
+            <button type="submit">Confirmar eliminación</button>
+            <a th:href="@{'/promotor/competicion/proximas/'}">Cancelar</a>
+        </form>
+
+    </section>
+</main>
+
+</body>
+</html>

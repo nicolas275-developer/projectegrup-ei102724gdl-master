@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="'🧍‍♂️ Inscritos de la carrera: ' + ${carrera.ruta}">Id de la carrera</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+<main class="competencias">
+  <h2 th:text="'🧍‍♂️ Inscritos de la carrera: ' + ${carrera.ruta}">Id de la carrera</h2>
+
+  <!-- Si no hay federados -->
+  <div th:if="${#lists.isEmpty(inscripciones)}">
+    <p>Esta carrera no cuenta con ningún inscrito</p>
+  </div>
+
+  <!-- Si hay federados -->
+  <div th:unless="${#lists.isEmpty(inscripciones)}">
+    <p>Hay <strong th:text="${#lists.size(inscripciones)}">X</strong> participantes inscritos.</p>
+
+    <div class="grid-inscripciones">
+      <div class="card" th:each="ins : ${inscripciones}">
+        <h3>ID Inscripción: <span th:text="${ins.idInscripcion}">X</span></h3>
+
+        <div th:if="${tieneTiempos[ins.idInscripcion]}">
+          <p><strong>Tiempo de meta:</strong>
+            <span th:text="${tiemposMeta[ins.idInscripcion]}">00:00:00</span>
+          </p>
+
+          <a class="btn" th:href="@{'/promotor/carrera/' + ${tipo} + '/' + ${carrera.idCarrera} + '/tiempos/' + ${ins.idInscripcion} + '/editar'}">
+            ✏️ Editar tiempos
+          </a>
+        </div>
+
+        <div th:unless="${tieneTiempos[ins.idInscripcion]}">
+          <a class="btn" th:href="@{'/promotor/carrera/' + ${tipo} + '/'+ ${carrera.idCarrera} + '/tiempos/' + ${ins.idInscripcion} + '/tiempos'}">
+            ➕ Añadir tiempos
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <a class="btn" th:href="@{'/promotor/competicion/'+ ${tipo} +'/' + ${carrera.getIdCompeticion()} + '/verCarreras'}">Volver a las carreras</a>
+
+</main>
+
+</body>
+</html>

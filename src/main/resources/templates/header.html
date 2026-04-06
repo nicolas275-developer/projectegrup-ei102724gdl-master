@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+<head>
+</head>
+<body>
+<header th:fragment="header">
+    <div class="logo">
+        <a th:href="${session.user == null} ? @{/} : (${session.user.rol == 'atleta'} ? @{/participante/areaAtleta} : @{/promotor/areaPromotor})"
+           style="text-decoration: none; color: inherit;">MoRMaS</a>
+    </div>
+    <nav>
+        <th:block th:if="${session.user == null}">
+            <a th:href="@{/login}">INICIAR SESIÓN</a>
+            <a th:href="@{/participante/resultadosGenerales}">VER RESULTADOS</a>
+        </th:block>
+
+        <th:block th:if="${session.user != null and session.user.rol == 'atleta'}">
+            <div class="usuario-info">
+                <span class="icono-usuario">👤</span>
+                <span class="nombre-usuario" th:text="${session.user.username}">Usuario</span>
+            </div>
+            <a th:href="@{/participante/areaAtleta}">Area atleta</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
+        </th:block>
+
+        <th:block th:if="${session.user != null and session.user.rol == 'promotor'}">
+            <div class="usuario-info">
+                <span class="icono-usuario">👤</span>
+                <span class="nombre-usuario" th:text="${session.user.username}">Usuario</span>
+            </div>
+            <a th:href="@{/promotor/areaPromotor}">Area Promotor</a>
+            <a th:href="@{/logout}">Cerrar sesión</a>
+        </th:block>
+    </nav>
+</header>
+</body>
+</html>

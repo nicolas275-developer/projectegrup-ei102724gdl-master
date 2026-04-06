@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de nueva carrera</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+    <section class="competencias">
+        <h2 th:text="${carrera.idCarrera > 0} ? 'Modificar carrera' : 'Crear nueva carrera'">Crear carrera</h2>
+
+        <form th:action="@{/promotor/carrera}" th:object="${carrera}" method="post">
+
+            <input type="hidden" name="idCarrera" th:field="*{idCarrera}" />
+            <input type="hidden" name="idCompeticion" th:field="*{idCompeticion}" />
+
+            <label>Ruta:</label><br>
+            <input type="text" name="ruta" th:field="*{ruta}" required />
+            <span th:if="${#fields.hasErrors('ruta')}" th:errors="*{ruta}" th:errorclass="error"></span>
+            <br><br>
+
+            <label>Distancia (km):</label><br>
+            <input type="number" name="distancia" step="0.01" th:field="*{distancia}" required />
+            <span th:if="${#fields.hasErrors('distancia')}" th:errors="*{distancia}" th:errorclass="error"></span>
+            <br><br>
+
+            <label>Elevación (m):</label><br>
+            <input type="number" name="elevacion" th:field="*{elevacion}" required /><br><br>
+
+            <label>Edad mínima:</label><br>
+            <input type="number" name="edadMinima" th:field="*{edadMinima}" required />
+            <span th:if="${#fields.hasErrors('edadMinima')}" th:errors="*{edadMinima}" th:errorclass="error"></span>
+            <br><br>
+
+            <label>Complejidad:</label><br>
+            <select name="complejidad" th:field="*{complejidad}" required>
+                <option value="baja">baja</option>
+                <option value="media">media</option>
+                <option value="alta">alta</option>
+            </select><br><br>
+
+            <label>Género:</label><br>
+            <select name="genero" th:field="*{genero}" required>
+                <option value="masculino">masculino</option>
+                <option value="femenino">femenino</option>
+                <option value="mixto">mixto</option>
+            </select><br><br>
+
+
+            <button type="submit" name="accion" value="guardar" class="btn"
+                    th:text="${carrera.idCarrera > 0} ? 'Modificar carrera' : 'Crear carrera'">
+                Crear carrera
+            </button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
+
+

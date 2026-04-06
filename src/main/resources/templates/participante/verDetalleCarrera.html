@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de la carrera</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+<main class="competencias">
+
+    <h2 th:text="'Detalles de la carrera: ' + ${carrera.ruta} + ' de la competición: ' + ${competicion.nombre}">Nombre carrera - Nombre competición</h2>
+    <section class="detalles-tecnicos">
+        <h3>📋 Información técnica</h3>
+        <ul>
+            <li><strong>Distancia:</strong> <span th:text="${carrera.distancia}">12.5</span> km</li>
+            <li><strong>Elevación:</strong> <span th:text="${carrera.elevacion}">600</span> m</li>
+            <li><strong>Edad mínima:</strong> <span th:text="${carrera.edadMinima}">16</span> años</li>
+            <li><strong>Complejidad:</strong> <span th:text="${carrera.complejidad}">media</span></li>
+            <li><strong>Género:</strong> <span th:text="${carrera.genero}">mixto</span></li>
+        </ul>
+    </section>
+
+
+    <div style="margin-top: 2rem;">
+        <div th:if="${usuarioLogueado and esAtleta}">
+            <div th:if="${yaInscrito}">
+                <button class="btn" disabled>Ya estás inscrito</button>
+            </div>
+            <div th:if="${!yaInscrito}">
+                <a class="btn" th:if="${puedeInscribirse}" th:href="@{'/participante/inscripcion/' + ${carrera.idCarrera}}">
+                    Inscribirme
+                </a>
+                <button class="btn" disabled th:unless="${puedeInscribirse}">
+                    Inscripción cerrada
+                </button>
+            </div>
+        </div>
+        <div th:unless="${usuarioLogueado}">
+            <a class="btn" th:href="@{'/login2?carreraId=' + ${carrera.idCarrera}}">
+                Inscribirme
+            </a>
+            <p>Debes iniciar sesión como atleta para inscribirte en esta carrera.</p>
+        </div>
+    </div>
+    <div th:if="${error}" class="alert alert-danger" style="margin-top: 1rem;">
+        <strong>❌ No se pudo realizar la inscripción:</strong>
+        <p th:text="${error}"></p>
+    </div>
+
+
+
+    <br>
+    <a class="btn" th:href="@{'/participante/competicion/' + ${idCompeticion}}">Volver a competición</a>
+
+</main>
+
+</body>
+</html>

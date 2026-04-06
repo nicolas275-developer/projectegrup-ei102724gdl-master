@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis próximas carreras</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+
+    <h2>📆 Carreras en las que estás inscrito</h2>
+
+    <h2>🔍 Filtros</h2>
+    <div th:if="${errorFecha}" class="alert alert-danger" th:text="${errorFecha}"></div>
+    <form method="get" th:action="@{/participante/proximas}" class="filtro-form">
+        <label>Nombre:
+            <input type="text" name="nombre" th:value="${filtros.nombre}">
+        </label>
+        <label>Fecha de celebración desde:
+            <input type="date" name="fechaDesde" th:value="${filtros.fechaDesde}">
+        </label>
+        <label>Hasta:
+            <input type="date" name="fechaHasta" th:value="${filtros.fechaHasta}">
+        </label>
+        <button type="submit" class="btn btn--secundario">Aplicar filtros</button>
+    </form>
+
+    <div th:if="${#lists.isEmpty(datosInscripciones)}">
+        <p>No estás inscrito en ninguna competición futura.</p>
+    </div>
+
+    <div class="cards" th:unless="${#lists.isEmpty(datosInscripciones)}">
+        <div class="card" th:each="info : ${datosInscripciones}">
+            <a th:href="@{'/participante/carrera/' + ${info.inscripcion.idCarrera}}" class="card-link">
+                <div class="card-title" th:text="${info.nombreCarrera}">Ruta del Sol</div>
+                <div class="card-details">
+                    <p><strong>Fecha:</strong> <span th:text="${info.fecha}">2025-06-10</span></p>
+                    <p><strong>Año de ficha:</strong> <span th:text="${info.inscripcion.anyo}">2025</span></p>
+                    <p><strong>Dorsal:</strong> <span th:text="${info.inscripcion.dorsal}">12</span></p> <!-- NUEVO -->
+                </div>
+
+            </a>
+
+            <div class="acciones">
+                <a class="btn btn--peligro" th:href="@{'/participante/eliminarInscripcion/' + ${info.inscripcion.idInscripcion}}">
+                    Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <a class="btn btn--primario" th:href="@{/participante/areaAtleta}">Volver al área del atleta</a>
+
+</main>
+
+</body>
+</html>

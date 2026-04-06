@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área del Promotor - MoRMaS</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+
+
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+<main>
+    <section class="hero">
+        <div id="miCarrusel" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li th:each="imagen, iterStat : ${imagenesCarrusel}"
+                    data-target="#miCarrusel"
+                    th:attr="data-slide-to=${iterStat.index}"
+                    th:class="${iterStat.index} == 0 ? 'active' : ''"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div th:each="imagen, iterStat : ${imagenesCarrusel}"
+                     th:class="${iterStat.index} == 0 ? 'carousel-item active' : 'carousel-item'">
+                    <img th:src="@{${imagen}}" class="d-block w-100" alt="Imagen del carrusel">
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#miCarrusel" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#miCarrusel" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+        </div>
+        <div class="hero-text-index">
+            <p> Bienvenido </p>
+            <p> a tu area personal</p>
+
+        </div>
+    </section>
+
+    <section class="descripcion" style="text-align: center; padding: 2rem 1rem; max-width: 800px; margin: 0 auto;">
+        <p>
+            En esta página encontrarás todas las funcionalidades que necesitas para gestionar
+            competiciones, carreras y resultados.
+        </p>
+    </section>
+
+    <section class="competencias">
+        <h3>¿Qué quieres hacer?</h3>
+        <div class="botones-acciones">
+            <div>
+                <a th:href="@{/promotor/competicion/crear}" class="boton-grande">Crear Competicion</a>
+                <p class="descripcion-boton">Crea una nueva competición con los datos que quieras.</p>
+            </div>
+            <div>
+                <a th:href="@{/promotor/competicion/pasadas}" class="boton-grande">Competiciones pasadas</a>
+                <p class="descripcion-boton">Revisa el historial de tus competiciones ya finalizadas.</p>
+            </div>
+            <div>
+                <a th:href="@{/promotor/competicion/progresos}" class="boton-grande">Competiciones actuales</a>
+                <p class="descripcion-boton">Revisa la información y modifica los resultados de tus competiciones abiertas.</p>
+            </div>
+            <div>
+                <a th:href="@{/promotor/competicion/proximas}" class="boton-grande">Próximas competiciones</a>
+                <p class="descripcion-boton">Consulta y modifica los tiempos de las competiciones.</p>
+            </div>
+            <div>
+                <a th:href="@{/participante/resultadosGenerales}" class="boton-grande">Resultados generales</a>
+                <p class="descripcion-boton">Accede a los resultados completos de todas las competiciones disponibles.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

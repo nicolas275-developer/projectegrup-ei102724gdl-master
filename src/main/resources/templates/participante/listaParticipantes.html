@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Participantes</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+
+<body>
+<div th:replace="~{/header :: header}"></div>
+<h2>Lista de Participantes</h2>
+
+<table>
+    <thead>
+    <tr><th>#</th><th>Nombre participante</th><th>Número federado</th><th>Pasos</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="r, stat : ${lista}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${r.nombre}"></td>
+        <td th:text="${r.numFederado}"></td>
+        <td><a th:href="@{'/participante/verPasos/' + ${r['idInscripcion']}}" class="btn">
+            Ver pasos
+        </a></td>
+    </tr>
+    </tbody>
+</table>
+
+<a class="btn" th:href="@{/participante/resultadosGenerales}">Volver a resultados</a>
+
+</body>
+</html>

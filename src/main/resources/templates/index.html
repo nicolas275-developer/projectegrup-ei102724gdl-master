@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoRMaS - Inicio</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+
+  <section class="hero">
+    <div id="miCarrusel" class="carousel slide" data-ride="carousel">
+      <ol class="carousel-indicators">
+        <li th:each="imagen, iterStat : ${imagenesCarrusel}"
+            data-target="#miCarrusel"
+            th:attr="data-slide-to=${iterStat.index}"
+            th:class="${iterStat.index} == 0 ? 'active' : ''"></li>
+      </ol>
+      <div class="carousel-inner">
+        <div th:each="imagen, iterStat : ${imagenesCarrusel}"
+             th:class="${iterStat.index} == 0 ? 'carousel-item active' : 'carousel-item'">
+          <img th:src="@{${imagen}}" class="d-block w-100" alt="Imagen del carrusel">
+        </div>
+      </div>
+      <a class="carousel-control-prev" href="#miCarrusel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next" href="#miCarrusel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+    <div class="hero-text-index">
+      <p>Esfuerzo.<br>Dedicación.<br>Victoria.</p>
+    </div>
+  </section>
+
+  <section class="descripcion" style="text-align: center; padding: 2rem 1rem; max-width: 800px; margin: 0 auto;">
+    <p>
+      En esta página encontrarás toda la información sobre las carreras por montaña
+      que ofrece la Federación de Actividades de Montaña de la Comunidad Valenciana.
+    </p>
+  </section>
+
+
+  <section class="competencias">
+    <h2>Próximas competiciones</h2>
+    <div class="cards" th:if="${!#lists.isEmpty(primerasTres)}">
+      <a th:each="c : ${primerasTres}" th:href="@{'/participante/competicion/' + ${c.idCompeticion}}" class="card">
+        <div class="card-title" th:text="${c.nombre}"></div>
+        <p><strong>Fecha:</strong> <span th:text="${c.fechaCelebracion}"></span></p>
+        <p><strong>Inscripción hasta:</strong> <span th:text="${c.fechaFinInscripciones}"></span></p>
+      </a>
+    </div>
+    <p th:if="${#lists.isEmpty(primerasTres)}">No hay competiciones activas en este momento.</p>
+
+
+  </section>
+  <section class ="boton">  <a th:href="@{/participante/competiciones}" class="boton-grande">Ver todas las competiciones</a>
+  <br>
+    <br><br>
+    <br>
+
+
+  </section>
+
+
+</main>
+</body>
+</html>

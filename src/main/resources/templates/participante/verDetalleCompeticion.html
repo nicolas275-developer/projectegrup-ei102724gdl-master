@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de la competición</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+
+    <h2 th:text="${competicion.nombre}">Nombre competición</h2>
+
+    <section class="detalles-tecnicos">
+        <h3>📋 Información técnica</h3>
+        <ul>
+            <li><strong>📍 Punto de inicio:</strong> <span th:text="${competicion.puntoInicio}">Inicio</span></li>
+            <li><strong>🏁 Punto de llegada:</strong> <span th:text="${competicion.puntoFin}">Fin</span></li>
+            <li><strong>🗓 Fecha celebración:</strong> <span th:text="${competicion.fechaCelebracion}">2025-06-10</span></li>
+            <li><strong>📅 Inscripciones:</strong>
+                <span th:text="${competicion.fechaInicioInscripciones}">2025-04-01</span> a
+                <span th:text="${competicion.fechaFinInscripciones}">2025-05-01</span>
+            </li>
+            <li><strong>📅 Recogida dorsal:</strong>
+                <span th:text="${competicion.fechaRecogidaDorsal}">2025-06-09</span>
+                a las
+                <span th:text="${competicion.horaRecogidaDorsal}">17:00</span>
+            </li>
+        </ul>
+
+        <p class="aviso-cerrado" th:if="${!puedeInscribirse}">⚠️ Las inscripciones para esta competición están cerradas.</p>
+    </section>
+
+
+    <h3 style="margin-top: 2rem;">🏃 Carreras asociadas</h3>
+    <p th:if="${#lists.isEmpty(carreras)}" class="mensaje-vacio">
+        Actualmente no hay carreras asociadas a esta competición.
+    </p>
+    <div class="cards">
+        <div class="card" th:each="c : ${carreras}">
+            <h4 class="card-title" th:text="${c.ruta}">Ruta de montaña</h4>
+            <div class="card-details">
+                <p><strong>Distancia:</strong> <span th:text="${c.distancia}">12.5</span> km</p>
+                <p><strong>Elevación:</strong> <span th:text="${c.elevacion}">600</span> m</p>
+                <p><strong>Edad mínima:</strong> <span th:text="${c.edadMinima}">18</span></p>
+                <p><strong>Género:</strong> <span th:text="${c.genero}">mixto</span></p>
+            </div>
+            <a class="btn" th:href="@{'/participante/carrera/' + ${c.idCarrera}}">Ver detalles</a>
+        </div>
+    </div>
+
+    <br>
+    <a class="btn" th:href="@{/participante/competiciones}">Volver a competiciones</a>
+</main>
+
+</body>
+</html>

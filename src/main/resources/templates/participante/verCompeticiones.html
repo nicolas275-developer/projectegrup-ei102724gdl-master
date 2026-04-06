@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Competiciones disponibles</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main class="competencias">
+    <div th:if="${errorFecha}" class="alert alert-danger" th:text="${errorFecha}"></div>
+    <h2>🔍 Filtros</h2>
+    <form method="get" th:action="@{/participante/competiciones}" class="filtro-form">
+        <label>Nombre:
+            <input type="text" name="nombre" th:value="${filtros.nombre}">
+        </label>
+        <label>Fecha de celebración desde:
+            <input type="date" name="fechaDesde" th:value="${filtros.fechaDesde}">
+        </label>
+        <label>Hasta:
+            <input type="date" name="fechaHasta" th:value="${filtros.fechaHasta}">
+        </label>
+        <button type="submit">Aplicar filtros</button>
+    </form>
+
+    <h2>📅 Competiciones con inscripción abierta</h2>
+
+    <div class="cards" th:if="${!#lists.isEmpty(abiertas)}">
+        <a th:each="c : ${abiertas}" th:href="@{'/participante/competicion/' + ${c.idCompeticion}}" class="card">
+            <div class="card-title" th:text="${c.nombre}"></div>
+            <p><strong>Fecha:</strong> <span th:text="${c.fechaCelebracion}"></span></p>
+            <p><strong>Inscripción hasta:</strong> <span th:text="${c.fechaFinInscripciones}"></span></p>
+        </a>
+    </div>
+
+    <p th:if="${#lists.isEmpty(abiertas)}">No hay competiciones abiertas para inscripción en este momento.</p>
+
+    <hr>
+
+    <h2>🔒 Competiciones próximas con inscripción cerrada</h2>
+
+    <div class="cards" th:if="${!#lists.isEmpty(cerradas)}">
+        <a th:each="c : ${cerradas}" th:href="@{'/participante/competicion/' + ${c.idCompeticion}}" class="card cerrada">
+            <div class="card-title" th:text="${c.nombre}"></div>
+            <div class="card-details">
+                <p><strong>Fecha:</strong> <span th:text="${c.fechaCelebracion}"></span></p>
+                <p class="cerrado">Inscripción cerrada</p>
+                <p><strong>Apertura:</strong> <span th:text="${c.fechaInicioInscripciones}"></span></p>
+                <p><strong>Cierre:</strong> <span th:text="${c.fechaFinInscripciones}"></span></p>
+            </div>
+        </a>
+    </div>
+
+    <p th:if="${#lists.isEmpty(cerradas)}">No hay competiciones con inscripción cerrada en este momento.</p>
+    <th:block th:if="${session.user != null }">
+        <a class="btn" th:href="@{/participante/areaAtleta}">Volver al área del atleta</a>
+    </th:block>
+    <th:block th:if="${session.user == null }">
+        <a class="btn" th:href="@{/}">Volver</a>
+    </th:block>
+
+</main>
+
+</body>
+</html>

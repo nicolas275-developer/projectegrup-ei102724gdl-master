@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis resultados</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div th:if="${errorFecha}" class="alert alert-danger" th:text="${errorFecha}"></div>
+<div th:replace="~{/header :: header}"></div>
+<h2>📊 Mis resultados</h2>
+<h2>🔍 Filtros</h2>
+<form method="get" th:action="@{/participante/resultados}" class="filtro-form">
+  <label>Nombre carrera:
+    <input type="text" name="nombre" th:value="${filtros.nombre}">
+  </label>
+  <label>Fecha desde:
+    <input type="date" name="fechaDesde" th:value="${filtros.fechaDesde}">
+  </label>
+  <label>Fecha hasta:
+    <input type="date" name="fechaHasta" th:value="${filtros.fechaHasta}">
+  </label>
+  <label>Ordenar por:
+    <select name="orden" th:value="${filtros.orden}">
+      <option value="">-- Seleccionar --</option>
+      <option value="fecha">Fecha</option>
+      <option value="tiempo">Tiempo</option>
+    </select>
+  </label>
+  <button type="submit">Aplicar filtros</button>
+</form>
+
+
+<table>
+  <thead>
+  <tr>
+    <th>Competición</th>
+    <th>Carrera</th>
+    <th>Fecha</th>
+    <th>Tiempo</th>
+    <th>Posición</th>
+    <th>Pasos</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="r : ${resultados}">
+    <td th:text="${r.nombreCompeticion}"></td>
+    <td th:text="${r.nombreCarrera}"></td>
+    <td th:text="${r.fecha}"></td>
+    <td th:text="${r.tiempoMeta}"></td>
+    <td th:text="${r.posicion}"></td>
+    <td>
+      <a th:href="@{'/participante/verPasos/' + ${r.idInscripcion}}" class="btn">
+        Ver pasos
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<a class="btn" th:href="@{/participante/areaAtleta}">Volver al área del atleta</a>
+
+</body>
+</html>

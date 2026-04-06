@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pasos por puntos de control</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+    <h2>📍 Registro de pasos por punto de control</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Hora de paso</th>
+            <th>Comentario</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="registro : ${registros}">
+            <td th:text="${registro.nombre}"></td>
+            <td th:text="${registro.latitud}"></td>
+            <td th:text="${registro.longitud}"></td>
+            <td th:text="${registro.tiempo}"></td>
+            <td th:text="${registro.comentarios}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <div>
+        <th:block th:if="${session.user != null and session.user.rol == 'atleta'}">
+            <a class="boton-grande" th:href="@{/participante/resultados}">Volver a mis resultados</a>
+        </th:block>
+        <th:block th:if="${session.user != null and session.user.rol == 'promotor'}">
+            <a class="boton-grande" th:href="@{/promotor/areaPromotor}">Volver</a>
+        </th:block>
+        <th:block th:if="${session.user == null}">
+            <a class="boton-grande" th:href="@{/}">Volver</a>
+        </th:block>
+    </div>
+</main>
+
+</body>
+</html>

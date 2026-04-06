@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrera [[${accion}]]</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+  <section class="mensaje">
+    <h2>¡Carrera [[${accion}]] con éxito!</h2>
+    <p>Has [[${accion}]] la carrera cuya ruta es: <strong th:text="${carrera.ruta}">Ruta de la carrera</strong>.</p>
+  </section>
+
+  <a class="btn" th:href="@{'/promotor/competicion/proximas/'+ ${carrera.getIdCompeticion()} + '/verCarreras'}">Volver a la competición</a>
+</main>
+
+</body>
+</html>
+

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulación de pago - MoRMaS</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="pago-simulado">
+
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+    <div class="payment-box">
+        <h2>Pasarela de pago</h2>
+
+        <div class="card-logos">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="MasterCard">
+        </div>
+
+        <div class="info">
+            Esta es una pasarela de pago simulada. Tu inscripción será gratuita y no se realizará ningún cargo.
+            <p>Estás a punto de pagar la inscripción a esta carrera:</p>
+
+            <div class="info-carrera" th:if="${carrera != null}">
+                <p><strong>Nombre competición:</strong> <span th:text="${competicion}">Nombre</span></p>
+                <p><strong>Nombre carrera:</strong> <span th:text="${carrera}">Nombre</span></p>
+                <p><strong>Fecha de celebración:</strong> <span th:text="${fechaCelebracion}">Nombre</span></p>
+            </div>
+        </div>
+
+        <form th:action="@{/participante/inscripcion}" method="post" th:object="${inscripcion}">
+            <input type="hidden" th:field="*{idCarrera}" />
+            <div class="btn-row">
+                <button type="submit" class="btn-primary">Confirmar inscripción</button>
+                <a th:href="@{'/participante/carrera/' + ${inscripcion.idCarrera}}" class="btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

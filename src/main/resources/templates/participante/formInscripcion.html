@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de inscripción - MoRMaS</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<div th:replace="~{/header :: header}"></div>
+
+<main>
+  <section class="competencias">
+    <div class="form-card">
+      <h2 th:text="'¿Deseas inscribirte a la carrera ' + ${carreraNombre} + ' de la competicion '+ ${competicion.nombre} + '?'">
+        ¿Deseas inscribirte a la carrera?
+      </h2>
+
+      <form th:action="@{/participante/pagoSimulado}" th:object="${inscripcion}" method="post" class="text-center mt-4">
+        <input type="hidden" th:field="*{idCarrera}" />
+
+        <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem;">
+          <button type="submit"
+                  style="background-color: #007bff; color: white; width: 150px; height: 45px; border: none; border-radius: 0.3rem; display: flex; align-items: center; justify-content: center;">
+            Inscribirme
+          </button>
+
+          <a th:href="@{/participante/areaAtleta}"
+             style="background-color: #dc3545; color: white; width: 150px; height: 45px; border: none; border-radius: 0.3rem; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+            Cancelar
+          </a>
+        </div>
+      </form>
+
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
